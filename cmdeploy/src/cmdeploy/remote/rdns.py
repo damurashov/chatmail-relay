@@ -75,9 +75,12 @@ def query_dns(typ, domain):
     if not soa:
         return
     ns = soa[0][4]
+    print(f"SOA: {soa}")
 
     # Query authoritative nameserver directly to bypass DNS cache.
-    res = shell(f"dig @{ns} -r -q {domain} -t {typ} +short", print=log_progress)
+    cmdline = f"dig @{ns} -r -q {domain} -t {typ} +short"
+    print(f"cmdline: {cmdline}")
+    res = shell(cmdline, print=log_progress)
     return next((line for line in res.split("\n") if not line.startswith(";")), "")
 
 

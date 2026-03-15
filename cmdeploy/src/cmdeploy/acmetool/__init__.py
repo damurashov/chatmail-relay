@@ -135,7 +135,8 @@ class AcmetoolDeployer(Deployer):
         )
         self.need_restart_reconcile_timer = False
 
-        server.shell(
-            name=f"Reconcile certificates for: {', '.join(self.domains)}",
-            commands=["acmetool --batch --xlog.severity=debug reconcile"],
-        )
+        print("Skipping certificates reconciliation")
+        # server.shell(
+        #     name=f"Reconcile certificates for: {', '.join(self.domains)}",
+        #     commands=["acmetool --batch --xlog.severity=debug reconcile"],
+        # )

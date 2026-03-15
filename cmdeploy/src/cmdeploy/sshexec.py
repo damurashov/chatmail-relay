@@ -56,6 +56,7 @@ class SSHExec:
         self.verbose = verbose
 
     def __call__(self, call, kwargs=None, log_callback=None):
+        print("call", call, "kwargs", kwargs)
         if kwargs is None:
             kwargs = {}
         assert call.__module__.startswith("cmdeploy.remote")

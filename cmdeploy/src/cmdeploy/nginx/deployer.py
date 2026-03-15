@@ -53,8 +53,8 @@ class NginxDeployer(Deployer):
         systemd.service(
             name="Start and enable nginx",
             service="nginx.service",
-            running=True,
-            enabled=True,
+            running=False,
+            enabled=False,
             restarted=self.need_restart,
         )
         self.need_restart = False
