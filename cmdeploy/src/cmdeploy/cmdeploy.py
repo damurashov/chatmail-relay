@@ -93,7 +93,6 @@ def run_cmd(args, out):
     require_iroh = args.config.enable_iroh_relay
     if not args.dns_check_disabled:
         remote_data = dns.get_initial_remote_data(sshexec, args.config.mail_domain)
-        print("remote data", remote_data)
         if not dns.check_initial_remote_data(remote_data, print=out.red):
             return 1
 
