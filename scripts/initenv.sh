@@ -20,6 +20,6 @@ fi
 
 python3 -m venv --upgrade-deps venv
 
-venv/bin/pip install -e chatmaild 
-venv/bin/pip install -e cmdeploy
+venv/bin/pip install -e chatmaild  -U --force
+venv/bin/pip install -e cmdeploy -U --force 
 venv/bin/pip install sphinx sphinxcontrib-mermaid sphinx-autobuild furo  # for building the docs
